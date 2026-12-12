@@ -1,1 +1,42 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+
 @import "tailwindcss";
+
+@theme {
+    --color-ocean-bg: #07191F;
+    --color-ocean-surface: #102B33;
+    --color-ocean-accent: #5EEAD4;
+    --color-ocean-hover: #99F6E4;
+    --color-ocean-text: #E6F5F5;
+    --color-ocean-muted: #8EABB3;
+    --color-ocean-border: #23434C;
+
+    --font-sans: "Inter", sans-serif;
+    --font-heading: "Space Grotesk", sans-serif;
+}
+
+@layer base {
+    body {
+        @apply bg-ocean-bg text-ocean-text font-sans antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-heading;
+    }
+
+    button {
+        @apply cursor-pointer;
+    }
+
+    ::selection {
+        @apply bg-ocean-accent text-ocean-bg;
+    }
+}
