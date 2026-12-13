@@ -1,3 +1,5 @@
+import { lazy, Suspense } from "react";
+
 import {
     BrowserRouter,
     Routes,
@@ -11,13 +13,32 @@ import { LoaderCircle } from "lucide-react";
 import MainLayout from "./layouts/MainLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
 
-import { AuthProvider, useAuth } from "./context/AuthContext";
+import { useAuth } from "./context/AuthContext.js";
+import { AuthProvider } from "./context/AuthProvider.jsx";
 
 import Home from "./pages/Home";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
 
-// Temporary page
+const Login = lazy(() => import("./pages/Login"));
+const Register = lazy(() => import("./pages/Register"));
+const Discover = lazy(() => import("./pages/Discover"));
+const GameDetails = lazy(() => import("./pages/GameDetails"));
+const Profile = lazy(() => import("./pages/Profile"));
+const EditProfile = lazy(() => import("./pages/EditProfile"));
+const Played = lazy(() => import("./pages/Played"));
+const Wishlist = lazy(() => import("./pages/Wishlist"));
+const Community = lazy(() => import("./pages/Community"));
+
+function PageLoader() {
+    return (
+        <section className="flex min-h-[65vh] items-center justify-center">
+            <LoaderCircle
+                size={40}
+                className="animate-spin text-ocean-accent"
+            />
+        </section>
+    );
+}
+
 function PlaceholderPage({ title }) {
     return (
         <section className="flex min-h-[65vh] flex-col items-center justify-center px-6 py-20 text-center">
@@ -31,7 +52,7 @@ function PlaceholderPage({ title }) {
             </h1>
 
             <p className="mt-4 text-ocean-muted">
-                This page is under development.
+                The page you are looking for does not exist.
             </p>
 
             <Link
@@ -45,21 +66,11 @@ function PlaceholderPage({ title }) {
     );
 }
 
-// Prevent authenticated users from accessing login/register
 function GuestRoute({ children }) {
     const { isAuthenticated, loading } = useAuth();
 
     if (loading) {
-        return (
-            <section className="flex min-h-[65vh] items-center justify-center">
-
-                <LoaderCircle
-                    size={40}
-                    className="animate-spin text-ocean-accent"
-                />
-
-            </section>
-        );
+        return <PageLoader />;
     }
 
     if (isAuthenticated) {
@@ -75,88 +86,96 @@ function App() {
 
             <AuthProvider>
 
-                <Routes>
+                <Suspense fallback={<PageLoader />}>
 
-                    <Route element={<MainLayout />}>
+                    <Routes>
 
-                        {/* Public Routes */}
+                        <Route element={<MainLayout />}>
 
-                        <Route
-                            path="/"
-                            element={<Home />}
-                        />
-
-                        <Route
-                            path="/discover"
-                            element={<PlaceholderPage title="Discover Games" />}
-                        />
-
-                        <Route
-                            path="/games/:id"
-                            element={<PlaceholderPage title="Game Details" />}
-                        />
-
-                        <Route
-                            path="/profile/:username"
-                            element={<PlaceholderPage title="Profile" />}
-                        />
-
-                        <Route
-                            path="/community"
-                            element={<PlaceholderPage title="Community" />}
-                        />
-
-                        {/* Guest Routes */}
-
-                        <Route
-                            path="/login"
-                            element={
-                                <GuestRoute>
-                                    <Login />
-                                </GuestRoute>
-                            }
-                        />
-
-                        <Route
-                            path="/register"
-                            element={
-                                <GuestRoute>
-                                    <Register />
-                                </GuestRoute>
-                            }
-                        />
-
-                        {/* Protected Routes */}
-
-                        <Route element={<ProtectedRoute />}>
+                            {/* Public Routes */}
 
                             <Route
-                                path="/edit-profile"
-                                element={<PlaceholderPage title="Edit Profile" />}
+                                path="/"
+                                element={<Home />}
                             />
 
                             <Route
-                                path="/played"
-                                element={<PlaceholderPage title="Played Games" />}
+                                path="/discover"
+                                element={<Discover />}
                             />
 
                             <Route
-                                path="/wishlist"
-                                element={<PlaceholderPage title="Wishlist" />}
+                                path="/games/:id"
+                                element={<GameDetails />}
+                            />
+
+                            <Route
+                                path="/profile/:username"
+                                element={<Profile />}
+                            />
+
+                            <Route
+                                path="/community"
+                                element={<Community />}
+                            />
+
+                            {/* Guest Routes */}
+
+                            <Route
+                                path="/login"
+                                element={
+                                    <GuestRoute>
+                                        <Login />
+                                    </GuestRoute>
+                                }
+                            />
+
+                            <Route
+                                path="/register"
+                                element={
+                                    <GuestRoute>
+                                        <Register />
+                                    </GuestRoute>
+                                }
+                            />
+
+                            {/* Protected Routes */}
+
+                            <Route element={<ProtectedRoute />}>
+
+                                <Route
+                                    path="/edit-profile"
+                                    element={<EditProfile />}
+                                />
+
+                                <Route
+                                    path="/played"
+                                    element={<Played />}
+                                />
+
+                                <Route
+                                    path="/wishlist"
+                                    element={<Wishlist />}
+                                />
+
+                            </Route>
+
+                            {/* Not Found */}
+
+                            <Route
+                                path="*"
+                                element={
+                                    <PlaceholderPage
+                                        title="404 - Page Not Found"
+                                    />
+                                }
                             />
 
                         </Route>
 
-                        {/* Not Found */}
+                    </Routes>
 
-                        <Route
-                            path="*"
-                            element={<PlaceholderPage title="404 - Page Not Found" />}
-                        />
-
-                    </Route>
-
-                </Routes>
+                </Suspense>
 
             </AuthProvider>
 

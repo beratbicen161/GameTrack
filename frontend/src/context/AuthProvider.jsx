@@ -1,13 +1,7 @@
-import {
-    createContext,
-    useContext,
-    useEffect,
-    useState
-} from "react";
+import { useEffect, useState } from "react";
 
 import api from "../services/api";
-
-const AuthContext = createContext(null);
+import AuthContext from "./AuthContextCore.js";
 
 export function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
@@ -30,7 +24,9 @@ export function AuthProvider({ children }) {
                     signal: controller.signal
                 });
 
-                setUser(response.data.user);
+                if (!controller.signal.aborted) {
+                    setUser(response.data.user);
+                }
 
             } catch (error) {
                 if (controller.signal.aborted) return;
@@ -110,17 +106,3 @@ export function AuthProvider({ children }) {
         </AuthContext.Provider>
     );
 }
-
-export function useAuth() {
-    const context = useContext(AuthContext);
-
-    if (!context) {
-        throw new Error(
-            "useAuth must be used within AuthProvider"
-        );
-    }
-
-    return context;
-}
-
-export default AuthContext;
