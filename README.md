@@ -21,6 +21,16 @@ and reviewing video games.
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 
+<br>
+
+<a href="https://game-track-eight.vercel.app">
+  <img src="screenshots/home.png" alt="GameTrack Homepage" width="100%">
+</a>
+
+<br>
+
+**Discover. Track. Rate. Review.**
+
 </div>
 
 ---
@@ -50,7 +60,7 @@ The first request after inactivity may take longer than usual.
 | Feature | Description |
 |---|---|
 | 🔍 Game Discovery | Discover games using the RAWG API |
-| 🎯 Advanced Filtering | Filter by genre, platform, release year and rating |
+| 🎯 Advanced Filtering | Filter by genre, platform and release year, and sort by rating |
 | 🎮 Game Details | Explore detailed game information |
 | ⭐ Rating System | Rate games on a five-star scale |
 | 📝 Reviews | Create, edit and delete personal reviews |
@@ -60,8 +70,51 @@ The first request after inactivity may take longer than usual.
 | 👤 User Profiles | Create and customize public profiles |
 | 📊 Statistics | Visualize gaming activity and rating distribution |
 | 🌍 Community | Explore reviews shared by other users |
-| 🔐 Authentication | JWT-based registration and login |
+| 🔐 Authentication | User registration and JWT-based login |
 | 📱 Responsive Design | Desktop, tablet and mobile support |
+
+---
+
+## 📸 Application Screenshots
+
+### 🏠 Homepage
+
+A cinematic homepage featuring a dynamic game slider,
+real game artwork, and a premium dark-themed interface.
+
+<div align="center">
+  <img src="screenshots/home.png" alt="GameTrack Homepage" width="100%">
+</div>
+
+### 🎮 Popular Games
+
+Explore popular video games with real-time game data,
+cover artwork, release years, genres, and ratings.
+
+<div align="center">
+  <img src="screenshots/popular-games.png" alt="Popular Games" width="100%">
+</div>
+
+### 🕹️ Game Details
+
+Discover detailed game descriptions, release dates,
+RAWG ratings, Metacritic scores, personal collections,
+and community reviews.
+
+<div align="center">
+  <img src="screenshots/game-details.png" alt="Game Details Page" width="100%">
+</div>
+
+### 🔐 Authentication
+
+A modern sign-in interface with form validation,
+password visibility controls, and JWT-based authentication.
+
+<div align="center">
+  <img src="screenshots/login.png" alt="GameTrack Login Page" width="100%">
+</div>
+
+---
 
 ## 🛠️ Technology Stack
 
@@ -143,6 +196,12 @@ GameTrack/
 │   ├── vercel.json
 │   └── package.json
 │
+├── screenshots/
+│   ├── home.png
+│   ├── popular-games.png
+│   ├── game-details.png
+│   └── login.png
+│
 ├── .gitignore
 └── README.md
 ```
@@ -217,6 +276,9 @@ inside the frontend directory:
 VITE_API_URL=http://localhost:5000/api
 ```
 
+Never commit real credentials, API keys, or JWT secrets
+to the repository.
+
 ## 🔌 API Overview
 
 | Method | Endpoint | Description |
@@ -253,6 +315,14 @@ VITE_API_URL=http://localhost:5000/api
 - MongoDB network access restrictions
 
 ## ⚡ Performance & Code Quality
+
+<div align="center">
+
+![Lighthouse](https://img.shields.io/badge/Lighthouse-90%2F100-0CCE6B?style=for-the-badge&logo=lighthouse&logoColor=white)
+![Build](https://img.shields.io/badge/Build-Passing-success?style=for-the-badge)
+![Audit](https://img.shields.io/badge/npm_Audit-0_Reported_Vulnerabilities-success?style=for-the-badge)
+
+</div>
 
 | Metric | Result |
 |---|---|
@@ -291,6 +361,28 @@ modern typography, and responsive layouts.
 | Primary Text | `#E6F5F5` |
 | Muted Text | `#8EABB3` |
 
+### Typography
+
+- Space Grotesk — Headings
+- Inter — Body text
+
+## ☁️ Deployment
+
+| Service | Platform | Status |
+|---|---|---|
+| Frontend | Vercel | 🟢 Live |
+| Backend | Render | 🟢 Deployed |
+| Database | MongoDB Atlas | 🟢 Connected |
+| Version Control | GitHub | 🟢 Available |
+
+<div align="center">
+
+[![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=for-the-badge&logo=vercel)](https://game-track-eight.vercel.app)
+![Render](https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)
+![MongoDB Atlas](https://img.shields.io/badge/Database-MongoDB_Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+
+</div>
+
 ## 📚 Learning Objectives
 
 This project was developed as an independent full-stack
@@ -316,10 +408,13 @@ Software Engineering | Full-Stack & Game Development
 
 ## 🙏 Acknowledgments
 
-- RAWG — Video game data and images
+- [RAWG](https://rawg.io/) — Video game data and images
 - React and Vite — Frontend development
 - MongoDB Atlas — Cloud database
 - Vercel and Render — Cloud hosting
+
+Game artwork and related intellectual property belong
+to their respective rights holders.
 
 ---
 
@@ -332,5 +427,7 @@ Software Engineering | Full-Stack & Game Development
 Developed by Berat Biçen · 2026
 
 ⭐ If you like this project, consider giving it a star!
+
+[![Visit GameTrack](https://img.shields.io/badge/Visit-GameTrack-5EEAD4?style=for-the-badge&logo=vercel&logoColor=black)](https://game-track-eight.vercel.app)
 
 </div>
